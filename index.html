@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Control Panel</title>
+</head>
+<body>
+<h2>API Configuration</h2>
+<input id="meta" placeholder="META_ACCESS_TOKEN"><br>
+<input id="phone" placeholder="PHONE_NUMBER_ID"><br>
+<input id="verify" placeholder="VERIFY_TOKEN"><br>
+<button onclick="save()">Save</button>
+
+<h2>Knowledge Base</h2>
+<textarea id="knowledge" rows="10" cols="50">
+[
+  {"question":"ساعات العمل","answer":"من 9 إلى 5"}
+]
+</textarea><br>
+<button onclick="saveKnowledge()">Upload</button>
+
+<script>
+function save(){
+  fetch('/api/config',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      META_ACCESS_TOKEN:meta.value,
+      PHONE_NUMBER_ID:phone.value,
+      VERIFY_TOKEN:verify.value
+    })
+  }).then(()=>alert('Saved'));
+}
+function saveKnowledge(){
+  fetch('/api/knowledge',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:knowledge.value
+  }).then(()=>alert('Knowledge saved'));
+}
+</script>
+</body>
+</html>
